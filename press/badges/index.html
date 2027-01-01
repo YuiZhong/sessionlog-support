@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffda4c">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Badge Gallery · SessionLog</title>
+  <link rel="icon" href="art/sessi.png">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="bowl.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="shine" viewBox="0 0 40 40"><path d="M20 1Q21 18 39 20Q22 21 20 39Q18 22 1 20Q18 18 20 1Z" fill="currentColor" stroke="#23221e" stroke-width="2.5"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-2 6 6-2 12 5.5 18-2 26 6 21 12Z"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6v6l4 2.6"/></symbol>
+    <symbol id="career" viewBox="0 0 24 24"><path d="m1 8 11-5 11 5-11 5z M5 10v6q7 6 14 0v-6 M2 9v7"/></symbol>
+    <symbol id="secret" viewBox="0 0 24 24"><path d="M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3ZM19 1v6M16 4h6M20 18v4m-2-2h4"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 1 3.2 7 7.6 1-5.6 5.4 1.4 7.6-6.6-3.8L5.4 22l1.4-7.6L1.2 9l7.6-1z" fill="currentColor"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor" stroke-width="3.4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3.4 10A9 9 0 1 1 5 18 M3 4v6.5h6.5"/></symbol>
+  </defs>
+</svg>
+<header class="cover">
+  <div class="sky" aria-hidden="true"><div class="rays"></div><div class="dots"></div></div>
+  <div class="wrap">
+    <div class="mast">
+      <img src="art/logotype.svg" alt="SessionLog" class="logo">
+      <label class="language">
+        <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
+        <span id="chosen"></span>
+        <svg class="icon" aria-hidden="true"><use href="#right"/></svg>
+        <select id="language" aria-label="Language">
+          <option lang="zh-Hans" value="zh-Hans">简体中文</option>
+          <option lang="en" value="en">English</option>
+          <option lang="ja" value="ja">日本語</option>
+        </select>
+      </label>
+    </div>
+    <div class="headline">
+      <div class="lettering">
+        <h1><img id="title" alt=""></h1>
+        <svg class="stroke" viewBox="0 0 300 29" aria-hidden="true">
+          <path d="M3 17Q97-1 256 2Q299 3 299 11Q94 9 33 26Q13 25 3 17" fill="#ff663f"/>
+          <path d="M88 27Q165 14 269 17" stroke="#23221e" stroke-width="2.4" fill="none"/>
+        </svg>
+        <p class="hint"><svg class="icon" aria-hidden="true"><use href="#sound"/></svg><span id="hint"></span></p>
+      </div>
+      <div class="artist" aria-hidden="true">
+        <img src="art/sessi.png" alt="">
+        <svg class="shout" viewBox="0 0 46 54"><path d="M37 18Q8-6 8 4L6 9ZM34 26 2 23Q-3 30 4 34ZM36 34 10 45Q10 52 19 53Z" fill="#23221e"/></svg>
+      </div>
+      <svg class="spark sp1" aria-hidden="true"><use href="#shine"/></svg>
+      <svg class="spark sp2" aria-hidden="true"><use href="#shine"/></svg>
+      <svg class="spark sp3" aria-hidden="true"><use href="#shine"/></svg>
+      <svg class="spark sp4" aria-hidden="true"><use href="#shine"/></svg>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="showcase" aria-labelledby="picks-title">
+    <h2 class="picks"><svg class="icon"><use href="#star"/></svg><span id="picks-title"></span><svg class="icon"><use href="#star"/></svg></h2>
+    <div id="featured"></div>
+  </section>
+  <div id="collection"></div>
+</main>
+<footer class="wrap" aria-hidden="true"><img src="art/logotype.svg" alt=""></footer>
+<dialog id="theater" aria-labelledby="details" aria-modal="true">
+  <div class="stage">
+    <div id="screen" aria-hidden="true"></div>
+    <div id="loader" hidden><i></i></div>
+    <div id="fallback" hidden></div>
+    <div class="sr" role="status" id="details"></div>
+    <button type="button" id="exit" class="round" autofocus><svg class="icon"><use href="#close"/></svg></button>
+    <div class="controls">
+      <button type="button" id="prev" class="round"><svg class="icon"><use href="#left"/></svg></button>
+      <button type="button" id="replay" class="round"><svg class="icon"><use href="#again"/></svg><span></span></button>
+      <button type="button" id="next" class="round"><svg class="icon"><use href="#right"/></svg></button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
