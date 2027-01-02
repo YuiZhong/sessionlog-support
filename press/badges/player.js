@@ -119,7 +119,11 @@ async function play(b,lang,next,onFailure,{held=false,onSettled}={}){
     const resumed=ctx.resume();
     const canvas=document.createElement('canvas');
     if(prior)canvas.held=prior;
-    const paint=assets(b).then(async data=>{
+    // Keep the browser's audio unlock synchronous, then load the font alongside assets.
+    const typeReady=lang==='en' && document.fonts
+      ? document.fonts.load('900 24px Nunito', 'That’s').catch(()=>{})
+      : null;
+    const paint=Promise.all([assets(b),typeReady]).then(async ([data])=>{
       if(turn!==current)return;
       turn.motor=window.createStage(canvas,data);
       await turn.motor.ready(b.id,lang,b.words[lang].occasion||0,wide.matches,offset,0,0);

@@ -4,6 +4,8 @@
   font:16px/1.35 var(--type);color:var(--ink);background:var(--paper);color-scheme:light;
   -webkit-text-size-adjust:100%;
 }
+html:lang(en){--type:"Nunito","Helvetica Neue",Arial,system-ui,sans-serif}
+html:lang(en) .num{font-family:var(--type)}
 *{box-sizing:border-box}
 html:has(dialog[open]){overflow:hidden}
 body,h1,h2,p{margin:0}
@@ -263,3 +265,4 @@ button:active .medal{transform:scale(.97)}
 @keyframes charge{0%{opacity:.1}50%{opacity:.8}100%{opacity:1}}
 @keyframes fillBowl{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){.stage .bowl-note{animation:none}}
+@media(max-width:360px){.medal .bowl-note span{left:71%}}

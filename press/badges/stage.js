@@ -512,7 +512,7 @@ function animation(canvas,artwork,story,origin){
   }
   function render(clock,l=0,still=false){
     const t=clock-(story.delay||0);
-    font=(l===2?'"Hiragino Sans",':l===1?'"Avenir Next",':'')+'"PingFang SC",-apple-system,sans-serif';
+    font=(l===2?'"Hiragino Sans",':l===1?'"Nunito","Helvetica Neue",Arial,system-ui,sans-serif,':'')+'"PingFang SC",-apple-system,sans-serif';
     const wide=canvas.wide;
     const padX=canvas.bleedX||0,padY=canvas.bleedY||0;
     const width=(wide?804:402)+2*padX,height=(wide?480:874)+2*padY;
